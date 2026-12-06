@@ -8,6 +8,12 @@
 # command, or one it names no effect of the exit for. `reference-transaction`
 # blocks only at its state `prepared`, and `fsmonitor-watchman` does not block:
 # git falls back to checking every file where it fails.
+#
+# `paths` is set on the events git runs on the way to making a commit from the
+# index, where a row may select by the staged paths: `pre-commit`,
+# `pre-merge-commit`, `prepare-commit-msg` and `commit-msg`, and
+# `pre-applypatch`, whose default hook runs `pre-commit`. No event that hands
+# over refs carries it.
 
 front = "git"
 doors = ["hook"]
@@ -19,6 +25,7 @@ doors  = ["hook"]
 [events.pre-applypatch]
 blocks = true
 doors  = ["hook"]
+paths  = true
 
 [events.post-applypatch]
 blocks = false
@@ -27,18 +34,22 @@ doors  = ["hook"]
 [events.pre-commit]
 blocks = true
 doors  = ["hook"]
+paths  = true
 
 [events.pre-merge-commit]
 blocks = true
 doors  = ["hook"]
+paths  = true
 
 [events.prepare-commit-msg]
 blocks = true
 doors  = ["hook"]
+paths  = true
 
 [events.commit-msg]
 blocks = true
 doors  = ["hook"]
+paths  = true
 
 [events.post-commit]
 blocks = false
