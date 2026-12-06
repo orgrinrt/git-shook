@@ -1,0 +1,16 @@
+# The workspace: every crate this repository ships besides the script, under
+# `crates/`. Nothing is published from here while a dependency is by git.
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+# `shook-schema` and `shook-schema-testing` are on the trunk of one repository
+# and in no release yet, so they come by git at one pinned revision. renki comes
+# by git at the revision they pin, with the version that revision carries,
+# exact, so the stores a test hands the schema are of one type.
+[workspace.dependencies]
+notko = { version = "0.0.1", default-features = false }
+renki-config = { version = "=0.0.3-rc.1", git = "https://github.com/orgrinrt/renki", rev = "e24a63ed141cefd44cb06d9581d8a4c3a41b0ce4" }
+renki-manifest = { version = "=0.0.1-rc.1", git = "https://github.com/orgrinrt/renki", rev = "e24a63ed141cefd44cb06d9581d8a4c3a41b0ce4" }
+shook-schema = { version = "0.0.1", git = "https://github.com/orgrinrt/shook.git", rev = "0a77c384aab54d1fb5da883c91102c395e556367" }
+shook-schema-testing = { version = "0.0.1", git = "https://github.com/orgrinrt/shook.git", rev = "0a77c384aab54d1fb5da883c91102c395e556367" }

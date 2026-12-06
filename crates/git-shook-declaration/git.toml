@@ -1,0 +1,169 @@
+# The front for git: the events git runs a hook for, in the order the manual
+# of git's hooks lists them (git 2.43.0), each reached through the one door
+# `hook`, the hooks directory git reads, `$GIT_DIR/hooks` or where
+# `core.hooksPath` points.
+#
+# `blocks` is whether a non-zero exit of the hook stops what git runs it for.
+# An event that blocks nothing is one the manual says cannot affect the
+# command, or one it names no effect of the exit for. `reference-transaction`
+# blocks only at its state `prepared`, and `fsmonitor-watchman` does not block:
+# git falls back to checking every file where it fails.
+#
+# `paths` is set on the events at which the index holds the set a commit is
+# about to be made from: `pre-commit`, `pre-merge-commit`,
+# `prepare-commit-msg`, `commit-msg` and `pre-applypatch`.
+#
+# `stdin` is fixed on every event, as git-shook gives it. `replay` is on the
+# events git feeds a hook a line a ref on, `pre-push`, `pre-receive`,
+# `post-receive`, `post-rewrite` and `reference-transaction`: the input is read
+# once and every row reads its own copy. `pass` is on `proc-receive`, where the
+# input is the protocol it speaks both ways with `receive-pack` and the rows
+# get the stream as it is. `none` is on the rest, where git feeds nothing.
+
+front = "git"
+doors = ["hook"]
+
+[events.applypatch-msg]
+blocks = true
+doors  = ["hook"]
+stdin  = "none"
+
+[events.pre-applypatch]
+blocks = true
+doors  = ["hook"]
+paths  = true
+stdin  = "none"
+
+[events.post-applypatch]
+blocks = false
+doors  = ["hook"]
+stdin  = "none"
+
+[events.pre-commit]
+blocks = true
+doors  = ["hook"]
+paths  = true
+stdin  = "none"
+
+[events.pre-merge-commit]
+blocks = true
+doors  = ["hook"]
+paths  = true
+stdin  = "none"
+
+[events.prepare-commit-msg]
+blocks = true
+doors  = ["hook"]
+paths  = true
+stdin  = "none"
+
+[events.commit-msg]
+blocks = true
+doors  = ["hook"]
+paths  = true
+stdin  = "none"
+
+[events.post-commit]
+blocks = false
+doors  = ["hook"]
+stdin  = "none"
+
+[events.pre-rebase]
+blocks = true
+doors  = ["hook"]
+stdin  = "none"
+
+[events.post-checkout]
+blocks = false
+doors  = ["hook"]
+stdin  = "none"
+
+[events.post-merge]
+blocks = false
+doors  = ["hook"]
+stdin  = "none"
+
+[events.pre-push]
+blocks = true
+doors  = ["hook"]
+stdin  = "replay"
+
+[events.pre-receive]
+blocks = true
+doors  = ["hook"]
+stdin  = "replay"
+
+[events.update]
+blocks = true
+doors  = ["hook"]
+stdin  = "none"
+
+[events.proc-receive]
+blocks = true
+doors  = ["hook"]
+stdin  = "pass"
+
+[events.post-receive]
+blocks = false
+doors  = ["hook"]
+stdin  = "replay"
+
+[events.post-update]
+blocks = false
+doors  = ["hook"]
+stdin  = "none"
+
+[events.reference-transaction]
+blocks = true
+doors  = ["hook"]
+stdin  = "replay"
+
+[events.push-to-checkout]
+blocks = true
+doors  = ["hook"]
+stdin  = "none"
+
+[events.pre-auto-gc]
+blocks = true
+doors  = ["hook"]
+stdin  = "none"
+
+[events.post-rewrite]
+blocks = false
+doors  = ["hook"]
+stdin  = "replay"
+
+[events.sendemail-validate]
+blocks = true
+doors  = ["hook"]
+stdin  = "none"
+
+[events.fsmonitor-watchman]
+blocks = false
+doors  = ["hook"]
+stdin  = "none"
+
+[events.p4-changelist]
+blocks = true
+doors  = ["hook"]
+stdin  = "none"
+
+[events.p4-prepare-changelist]
+blocks = true
+doors  = ["hook"]
+stdin  = "none"
+
+[events.p4-post-changelist]
+blocks = false
+doors  = ["hook"]
+stdin  = "none"
+
+[events.p4-pre-submit]
+blocks = true
+doors  = ["hook"]
+stdin  = "none"
+
+[events.post-index-change]
+blocks = false
+doors  = ["hook"]
+stdin  = "none"
