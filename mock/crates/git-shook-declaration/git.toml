@@ -14,6 +14,12 @@
 # `pre-merge-commit`, `prepare-commit-msg` and `commit-msg`, and
 # `pre-applypatch`, whose default hook runs `pre-commit`. No event that hands
 # over refs carries it.
+#
+# `stdin` is `pass` on the events git feeds a hook on, which the manual
+# describes as a line a ref: `pre-push`, `pre-receive`, `post-receive`,
+# `post-rewrite` and `reference-transaction`, and `proc-receive`, where the
+# standard input is the protocol it speaks both ways with `receive-pack`. On
+# the others git feeds nothing, so a row may set its own.
 
 front = "git"
 doors = ["hook"]
@@ -70,10 +76,12 @@ doors  = ["hook"]
 [events.pre-push]
 blocks = true
 doors  = ["hook"]
+stdin  = "pass"
 
 [events.pre-receive]
 blocks = true
 doors  = ["hook"]
+stdin  = "pass"
 
 [events.update]
 blocks = true
@@ -82,10 +90,12 @@ doors  = ["hook"]
 [events.proc-receive]
 blocks = true
 doors  = ["hook"]
+stdin  = "pass"
 
 [events.post-receive]
 blocks = false
 doors  = ["hook"]
+stdin  = "pass"
 
 [events.post-update]
 blocks = false
@@ -94,6 +104,7 @@ doors  = ["hook"]
 [events.reference-transaction]
 blocks = true
 doors  = ["hook"]
+stdin  = "pass"
 
 [events.push-to-checkout]
 blocks = true
@@ -106,6 +117,7 @@ doors  = ["hook"]
 [events.post-rewrite]
 blocks = false
 doors  = ["hook"]
+stdin  = "pass"
 
 [events.sendemail-validate]
 blocks = true
