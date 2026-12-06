@@ -1,0 +1,5 @@
+# The front for git: the events git runs a hook for, each reached through the
+# one door `hook`, the hooks directory git reads.
+
+front = "git"
+doors = ["hook"]

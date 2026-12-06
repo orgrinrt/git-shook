@@ -1,0 +1,19 @@
+[package]
+name = "git-shook-declaration"
+version = "0.0.1"
+edition = "2024"
+publish = false
+description = "The events git runs a hook for, as a front's declaration for shook. no_std, no alloc."
+license = "MPL-2.0"
+repository = "https://github.com/orgrinrt/git-shook"
+rust-version = "1.88"
+categories = ["no-std", "config"]
+keywords = ["hooks", "git", "manifest", "schema", "no-std"]
+include = ["src/**/*.rs", "git.toml"]
+
+[dev-dependencies]
+notko = { workspace = true }
+renki-config = { workspace = true }
+renki-manifest = { workspace = true }
+shook-schema = { workspace = true }
+shook-schema-testing = { workspace = true }
