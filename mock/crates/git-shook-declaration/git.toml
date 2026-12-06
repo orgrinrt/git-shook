@@ -1,5 +1,125 @@
-# The front for git: the events git runs a hook for, each reached through the
-# one door `hook`, the hooks directory git reads.
+# The front for git: the events git runs a hook for, in the order the manual
+# of git's hooks lists them (git 2.43.0), each reached through the one door
+# `hook`, the hooks directory git reads, `$GIT_DIR/hooks` or where
+# `core.hooksPath` points.
+#
+# `blocks` is whether a non-zero exit of the hook stops what git runs it for.
+# An event that blocks nothing is one the manual says cannot affect the
+# command, or one it names no effect of the exit for. `reference-transaction`
+# blocks only at its state `prepared`, and `fsmonitor-watchman` does not block:
+# git falls back to checking every file where it fails.
 
 front = "git"
 doors = ["hook"]
+
+[events.applypatch-msg]
+blocks = true
+doors  = ["hook"]
+
+[events.pre-applypatch]
+blocks = true
+doors  = ["hook"]
+
+[events.post-applypatch]
+blocks = false
+doors  = ["hook"]
+
+[events.pre-commit]
+blocks = true
+doors  = ["hook"]
+
+[events.pre-merge-commit]
+blocks = true
+doors  = ["hook"]
+
+[events.prepare-commit-msg]
+blocks = true
+doors  = ["hook"]
+
+[events.commit-msg]
+blocks = true
+doors  = ["hook"]
+
+[events.post-commit]
+blocks = false
+doors  = ["hook"]
+
+[events.pre-rebase]
+blocks = true
+doors  = ["hook"]
+
+[events.post-checkout]
+blocks = false
+doors  = ["hook"]
+
+[events.post-merge]
+blocks = false
+doors  = ["hook"]
+
+[events.pre-push]
+blocks = true
+doors  = ["hook"]
+
+[events.pre-receive]
+blocks = true
+doors  = ["hook"]
+
+[events.update]
+blocks = true
+doors  = ["hook"]
+
+[events.proc-receive]
+blocks = true
+doors  = ["hook"]
+
+[events.post-receive]
+blocks = false
+doors  = ["hook"]
+
+[events.post-update]
+blocks = false
+doors  = ["hook"]
+
+[events.reference-transaction]
+blocks = true
+doors  = ["hook"]
+
+[events.push-to-checkout]
+blocks = true
+doors  = ["hook"]
+
+[events.pre-auto-gc]
+blocks = true
+doors  = ["hook"]
+
+[events.post-rewrite]
+blocks = false
+doors  = ["hook"]
+
+[events.sendemail-validate]
+blocks = true
+doors  = ["hook"]
+
+[events.fsmonitor-watchman]
+blocks = false
+doors  = ["hook"]
+
+[events.p4-changelist]
+blocks = true
+doors  = ["hook"]
+
+[events.p4-prepare-changelist]
+blocks = true
+doors  = ["hook"]
+
+[events.p4-post-changelist]
+blocks = false
+doors  = ["hook"]
+
+[events.p4-pre-submit]
+blocks = true
+doors  = ["hook"]
+
+[events.post-index-change]
+blocks = false
+doors  = ["hook"]
