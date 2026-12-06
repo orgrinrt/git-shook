@@ -1,0 +1,37 @@
+# The hook names git documents, one a line, in the order the manual lists them.
+#
+# Git version: 2.43.0, the version installed where this was taken. Its manual
+# page for hooks, githooks(5), was not installed there, so the list was taken
+# from the manual's source in the git project at the tag v2.43.0,
+# Documentation/githooks.txt: the name of every heading under HOOKS, in order.
+# Only the names are kept here. The manual's text is not.
+#
+# A line starting with # and an empty line are no name.
+applypatch-msg
+pre-applypatch
+post-applypatch
+pre-commit
+pre-merge-commit
+prepare-commit-msg
+commit-msg
+post-commit
+pre-rebase
+post-checkout
+post-merge
+pre-push
+pre-receive
+update
+proc-receive
+post-receive
+post-update
+reference-transaction
+push-to-checkout
+pre-auto-gc
+post-rewrite
+sendemail-validate
+fsmonitor-watchman
+p4-changelist
+p4-prepare-changelist
+p4-post-changelist
+p4-pre-submit
+post-index-change
