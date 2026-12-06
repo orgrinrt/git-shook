@@ -61,7 +61,7 @@ run = ["sh", "scripts/watchman-query.sh"]
 
 ## Contributing
 
-Issues and pull requests are welcome, and it is cheaper to open an issue first if the change is a big one. The suites run with `./tests/run`, need [nutshell](https://github.com/orgrinrt/nutshell) on the path, and build their repositories in temporary directories.
+Issues and pull requests are welcome, and it is cheaper to open an issue first if the change is a big one. The suites run with `./tests/run`, need [nutshell](https://github.com/orgrinrt/nutshell) on the path, and build their repositories in temporary directories. The one bit of Rust here is the list of events git runs a hook for, written as data in `crates/git-shook-declaration/git.toml` and checked by `cargo test`.
 
 ## License
 
